@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnChain - AI Learning & PoAP Platform</title>
+   <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h1>LearnChain</h1>
+                    <div style="font-size: 11px; opacity: 0.9;">AI Learning Platform</div>
+                </div>
+            </div>
+            <button class="wallet-btn" id="walletBtn">Connect</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value" id="statsClasses">12</span>
+                <span class="stat-label">Classes</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="statsHours">38h</span>
+                <span class="stat-label">Study Time</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="statsPoaps">8</span>
+                <span class="stat-label">PoAPs</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="nav-item active" data-page="home">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-page="classes">
+            <span class="nav-icon">📚</span>
+            <span>Classes</span>
+        </div>
+        <div class="nav-item" data-page="ai">
+            <span class="nav-icon">🤖</span>
+            <span>AI Notes</span>
+        </div>
+        <div class="nav-item" data-page="community">
+            <span class="nav-icon">👥</span>
+            <span>Community</span>
+        </div>
+        <div class="nav-item" data-page="badges">
+            <span class="nav-icon">🏆</span>
+            <span>Badges</span>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- Home Page -->
+        <div class="page active" id="page-home">
+            <!-- <div class="card streak-card">
+                <span class="streak-value">7</span>
+                <div style="font-size: 16px; font-weight: 600;">Day Learning Streak 🔥</div>
+                <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Keep it up! You're doing great</div>
+            </div> -->
+
+            <div class="card">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">Quick Actions</h3>
+                <div class="quick-actions">
+                    <div class="action-card" onclick="switchPage('ai')">
+                        <span class="action-icon">🎤</span>
+                        <div class="action-title">Record Lecture</div>
+                        <div class="action-desc">AI transcription & notes</div>
+                    </div>
+                    <div class="action-card" onclick="switchPage('classes')">
+                        <span class="action-icon">🎓</span>
+                        <div class="action-title">Join Class</div>
+                        <div class="action-desc">2 live now</div>
+                    </div>
+                    <div class="action-card" onclick="switchPage('community')">
+                        <span class="action-icon">💬</span>
+                        <div class="action-title">Community</div>
+                        <div class="action-desc">Connect & learn</div>
+                    </div>
+                    <div class="action-card" onclick="switchPage('badges')">
+                        <span class="action-icon">🏆</span>
+                        <div class="action-title">My PoAPs</div>
+                        <div class="action-desc">View collection</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <div>
+                        <div class="card-title">Platform Features</div>
+                        <div class="card-subtitle">Everything you need to learn</div>
+                    </div>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">📝</div>
+                        <div class="feature-text">
+                            <h4>AI Lecture Recording</h4>
+                            <p>Auto-transcribe and summarize classes</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✅</div>
+                        <div class="feature-text">
+                            <h4>Skill Verification</h4>
+                            <p>Get your skills verified on-chain</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎖️</div>
+                        <div class="feature-text">
+                            <h4>PoAP NFTs</h4>
+                            <p>Earn proof of attendance badges</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👥</div>
+                        <div class="feature-text">
+                            <h4>Tech Community</h4>
+                            <p>Connect with learners worldwide</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classes Page -->
+        <div class="page" id="page-classes">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 22px; font-weight: 700;">Classes</h2>
+                <button class="btn btn-small" style="width: auto;" onclick="hostClass()">+ Create</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-live" style="margin-bottom: 12px;">🔴 LIVE NOW</span>
+                <div class="class-card">
+                    <div class="class-avatar">SC</div>
+                    <div class="class-info">
+                        <div class="class-title">Smart Contracts 101</div>
+                        <div class="class-meta">👨‍🏫 Dr. Sarah Chen • 1.5 hrs • 234 enrolled</div>
+                        <p style="font-size: 14px; color: var(--text-light); margin: 8px 0;">Master fundamentals of smart contract development on Ethereum</p>
+                        <div class="class-footer">
+                            <div class="class-fee">0.01 ETH</div>
+                            <button class="btn btn-small" style="width: auto;" onclick="enrollClass('Smart Contracts 101')">Join Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-upcoming" style="margin-bottom: 12px;">⏰ UPCOMING</span>
+                <div class="class-card">
+                    <div class="class-avatar">WF</div>
+                    <div class="class-info">
+                        <div class="class-title">Web3 Frontend</div>
+                        <div class="class-meta">👨‍🏫 James Wilson • 2 hrs • 189 enrolled</div>
+                        <p style="font-size: 14px; color: var(--text-light); margin: 8px 0;">Build DApps with React, ethers.js and Web3Modal</p>
+                        <div class="class-footer">
+                            <div class="class-fee">0.015 ETH</div>
+                            <button class="btn btn-small btn-secondary" style="width: auto;" onclick="enrollClass('Web3 Frontend')">Enroll</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-upcoming" style="margin-bottom: 12px;">⏰ UPCOMING</span>
+                <div class="class-card">
+                    <div class="class-avatar">DF</div>
+                    <div class="class-info">
+                        <div class="class-title">DeFi Protocols</div>
+                        <div class="class-meta">👩‍🏫 Maria Garcia • 1 hr • 312 enrolled</div>
+                        <p style="font-size: 14px; color: var(--text-light); margin: 8px 0;">Deep dive into AMMs, lending and yield farming</p>
+                        <div class="class-footer">
+                            <div class="class-fee">0.02 ETH</div>
+                            <button class="btn btn-small btn-secondary" style="width: auto;" onclick="enrollClass('DeFi Protocols')">Enroll</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Page -->
+        <div class="page" id="page-ai">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🤖</div>
+                    <div>
+                        <div class="card-title">AI Lecture Recorder</div>
+                        <div class="card-subtitle">Auto-transcribe & summarize</div>
+                    </div>
+                </div>
+
+                <div class="recorder">
+                    <div class="recorder-circle" id="recorderCircle" onclick="toggleRecording()">
+                        <span id="recorderIcon">🎤</span>
+                    </div>
+                    <div class="recorder-time" id="recorderTime">0:00</div>
+                    <button class="btn" id="recordBtn" onclick="toggleRecording()">Start Recording</button>
+                </div>
+
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: 12px;">
+                    <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">💡 How it works</div>
+                    <ul style="font-size: 13px; color: var(--text-light); padding-left: 20px; line-height: 1.8;">
+                        <li>Click record to start capturing lecture audio</li>
+                        <li>AI transcribes and generates key points</li>
+                        <li>Get exam predictions and study notes</li>
+                        <li>Upload slides for additional analysis</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 style="margin: 20px 0 12px;">Features</h3>
+                    <div class="ai-features">
+                        <div class="feature-item">
+                            <div style="font-size: 1.2rem; margin-bottom: 6px;">📝</div>
+                            <div>Transcription</div>
+                        </div>
+                        <div class="feature-item">
+                            <div style="font-size: 1.2rem; margin-bottom: 6px;">🎯</div>
+                            <div>Key Points</div>
+                        </div>
+                        <div class="feature-item">
+                            <div style="font-size: 1.2rem; margin-bottom: 6px;">❓</div>
+                            <div>Exam Questions</div>
+                        </div>
+                        <div class="feature-item">
+                            <div style="font-size: 1.2rem; margin-bottom: 6px;">📚</div>
+                            <div>Study Notes</div>
+                        </div>
+                    </div>
+
+
+            <div class="card note-card" style="margin: 20px 0 12px;">
+                <div class="note-title">Smart Contract Security</div>
+                <div class="note-summary">
+                    Key vulnerabilities: reentrancy attacks (use checks-effects-interactions), 
+                    integer overflow (use SafeMath), access control patterns with modifiers.
+                </div>
+                <div class="note-meta">
+                    <span style="color: var(--text-light);">Today • 5 key topics</span>
+                    <button style="background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer;">View →</button>
+                </div>
+            </div>
+
+            <div class="card note-card">
+                <div class="note-title">Web3 Integration Patterns</div>
+                <div class="note-summary">
+                    React hooks for blockchain, custom Web3 context, wallet connection flows, 
+                    error handling strategies for failed transactions.
+                </div>
+                <div class="note-meta">
+                    <span style="color: var(--text-light);">Yesterday • 8 key topics</span>
+                    <button style="background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer;">View →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Page -->
+        <div class="page" id="page-community">
+            <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 20px;">Community</h2>
+
+            <div class="card">
+                <textarea placeholder="Share your learning journey, ask questions, find teammates..."></textarea>
+                <button class="btn mt-16">Post</button>
+            </div>
+
+            <div class="card">
+                <div class="post">
+                    <div class="post-avatar">👨‍💻</div>
+                    <div class="post-content">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div class="post-author">CryptoDev42</div>
+                            <div class="post-time">1h ago</div>
+                        </div>
+                        <div class="post-text">
+                            Just built my first DEX! The AI study notes from LearnChain helped me 
+                            understand AMM math. Anyone want to collaborate on a liquidity strategy?
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">DeFi</span>
+                            <span class="tag">Collaboration</span>
+                        </div>
+                        <div class="post-actions">
+                            <span class="post-action">❤️ 42</span>
+                            <span class="post-action">💬 12</span>
+                            <span class="post-action">↗️ Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="post">
+                    <div class="post-avatar">🧙‍♂️</div>
+                    <div class="post-content">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div class="post-author">Web3Wizard</div>
+                            <div class="post-time">3h ago</div>
+                        </div>
+                        <div class="post-text">
+                            Study group for ZK proofs tomorrow at 3 PM. Using LearnChain's AI 
+                            to generate practice problems. Perfect for hackathon teams!
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">Study Group</span>
+                            <span class="tag">ZK Proofs</span>
+                        </div>
+                        <div class="post-actions">
+                            <span class="post-action">❤️ 67</span>
+                            <span class="post-action">💬 18</span>
+                            <span class="post-action">↗️ Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="post">
+                    <div class="post-avatar">🎨</div>
+                    <div class="post-content">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div class="post-author">NFTArtist</div>
+                            <div class="post-time">5h ago</div>
+                        </div>
+                        <div class="post-text">
+                            Looking for a Solidity dev to collaborate on interactive NFTs for the hackathon. 
+                            I handle art and frontend!
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">NFT</span>
+                            <span class="tag">Hackathon</span>
+                        </div>
+                        <div class="post-actions">
+                            <span class="post-action">❤️ 34</span>
+                            <span class="post-action">💬 8</span>
+                            <span class="post-action">↗️ Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges Page -->
+        <div class="page" id="page-badges">
+            <div class="card" style="background: linear-gradient(135deg, #fef3c7, #fde68a); border: none;">
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">🏆</div>
+                    <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Achievement NFTs</h2>
+                    <p style="font-size: 14px; color: var(--text-light);">Your on-chain learning portfolio</p>
+                </div>
+            </div>
+
+            <!-- <div class="badges-grid">
+                <div class="card badge-card">
+                    <div class="badge-icon">⚡</div>
+                    <div class="badge-name">Smart Contracts Pro</div>
+                    <div class="badge-date">Today</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+
+                <div class="card badge-card">
+                    <div class="badge-icon">🌐</div>
+                    <div class="badge-name">Web3 Developer</div>
+                    <div class="badge-date">Yesterday</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+
+                <div class="card badge-card">
+                    <div class="badge-icon">💰</div>
+                    <div class="badge-name">DeFi Explorer</div>
+                    <div class="badge-date">3 days ago</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+
+                <div class="card badge-card">
+                    <div class="badge-icon">🖼️</div>
+                    <div class="badge-name">NFT Creator</div>
+                    <div class="badge-date">1 week ago</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+
+                <div class="card badge-card">
+                    <div class="badge-icon">🔒</div>
+                    <div class="badge-name">Security Expert</div>
+                    <div class="badge-date">2 weeks ago</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+
+                <div class="card badge-card">
+                    <div class="badge-icon">⚙️</div>
+                    <div class="badge-name">Solidity Master</div>
+                    <div class="badge-date">3 weeks ago</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+
+                <div class="card badge-card">
+                    <div class="badge-icon">🏛️</div>
+                    <div class="badge-name">DAO Contributor</div>
+                    <div class="badge-date">1 month ago</div>
+                    <div class="verified">✓ Verified</div>
+                </div>
+            -->
+                <div class="card badge-card">
+                    <div class="badge-icon">🚀</div>
+                    <div class="badge-name">Badges</div>
+                    <div class="badge-date">No POAP Badge collections</div>
+                    <div class="verified">No Verified badge yet</div>
+                </div>
+            </div> -
+        </div>
+    </div>
+
+    <script>
+        // State
+        let walletConnected = false;
+        let isRecording = false;
+        let recordingSeconds = 0;
+        let recordingInterval = null;
+        let stats = { classes: 12, hours: 38, poaps: 8 };
+
+        // Wallet connection
+        document.getElementById('walletBtn').addEventListener('click', function() {
+            walletConnected = !walletConnected;
+            
+            if (walletConnected) {
+                this.innerHTML = '<div class="loading"></div>';
+                setTimeout(() => {
+                    this.textContent = '0x1a2b...3c4d';
+                    this.classList.add('connected');
+                    showNotification('✅ Wallet connected successfully!');
+                }, 1500);
+            } else {
+                this.textContent = 'Connect';
+                this.classList.remove('connected');
+                showNotification('Wallet disconnected');
+            }
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                switchPage(page);
+            });
+        });
+
+        function switchPage(page) {
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === page) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+            document.getElementById('page-' + page).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Recording
+        function toggleRecording() {
+            if (!walletConnected) {
+                showNotification('⚠️ Please connect your wallet first!');
+                return;
+            }
+
+            isRecording = !isRecording;
+            const circle = document.getElementById('recorderCircle');
+            const icon = document.getElementById('recorderIcon');
+            const time = document.getElementById('recorderTime');
+            const btn = document.getElementById('recordBtn');
+
+            if (isRecording) {
+                circle.classList.add('recording');
+                icon.textContent = '⏸️';
+                btn.textContent = 'Stop Recording';
+                btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+
+                recordingSeconds = 0;
+                recordingInterval = setInterval(() => {
+                    recordingSeconds++;
+                    const mins = Math.floor(recordingSeconds / 60);
+                    const secs = recordingSeconds % 60;
+                    time.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                }, 1000);
+            } else {
+                circle.classList.remove('recording');
+                icon.textContent = '🎤';
+                btn.textContent = 'Start Recording';
+                btn.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+
+                clearInterval(recordingInterval);
+                time.textContent = '0:00';
+                
+                showNotification('🎉 Lecture recorded! AI is processing your notes...');
+                setTimeout(() => {
+                    showNotification('✅ AI analysis complete! New notes added.');
+                }, 2000);
+            }
+        }
+
+        // Enroll in class
+        function enrollClass(className) {
+            if (!walletConnected) {
+                showNotification('⚠️ Please connect your wallet first!');
+                switchPage('home');
+                return;
+            }
+
+            const confirmed = confirm(`Enroll in "${className}"?\n\nYou will receive a PoAP NFT upon completion.`);
+            if (confirmed) {
+                showNotification(`✅ Enrolled in ${className}!`);
+                stats.classes++;
+                stats.poaps++;
+                updateStats();
+            }
+        }
+
+        // Host class
+        function hostClass() {
+            if (!walletConnected) {
+                showNotification('⚠️ Please connect your wallet first!');
+                return;
+            }
+
+            const name = prompt('Class name:');
+            if (name) {
+                showNotification(`✅ Class "${name}" created successfully!`);
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('statsClasses').textContent = stats.classes;
+            document.getElementById('statsHours').textContent = stats.hours + 'h';
+            document.getElementById('statsPoaps').textContent = stats.poaps;
+        }
+
+        // Notification system
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: white;
+                color: var(--text);
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                z-index: 10000;
+                font-size: 14px;
+                font-weight: 600;
+                max-width: 90%;
+                animation: slideDown 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                to { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
